@@ -8,8 +8,9 @@ from nabu_lean import serve
 
 
 def test_command():
-    run = serve.command("/bin/vllm", "27b", Path("/m"), "abc", ["--port", "9"])
-    assert run[:6] == ["/bin/vllm", "serve", "/m", "--served-model-name", "Nabu-27B", "sha256:abc"]
+    folder = Path("/m")
+    run = serve.command("/bin/vllm", "27b", folder, "abc", ["--port", "9"])
+    assert run[:6] == ["/bin/vllm", "serve", str(folder), "--served-model-name", "Nabu-27B", "sha256:abc"]
     assert run[run.index("--generation-config") + 1] == "vllm"
     assert run[run.index("--host") + 1] == "127.0.0.1"
     # Without these two, 256 states at once crashed the server on an H200.
@@ -53,3 +54,10 @@ def test_an_api_key_is_passed_on_but_never_printed(key, capsys):
     out, err = capsys.readouterr()
     assert "s3cret" not in out + err
     assert "Checked Nabu-2B, sha256:abc" in err
+
+
+def test_prefix_caching_is_on_only_where_it_was_faster():
+    small, large = (serve.command("vllm", model, Path("/m"), "abc", []) for model in ("2b", "27b"))
+    assert "--no-enable-prefix-caching" in small
+    assert "--enable-prefix-caching" in large
+    assert large[large.index("--prefix-match-unit") + 1] == "16"

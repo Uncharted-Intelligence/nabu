@@ -12,13 +12,16 @@ from .protocol import CONTEXT
 
 
 def command(vllm: str, model: str, folder: Path, digest: str, extra: list[str]) -> list[str]:
+    # States in a search share prefixes. Finding them pays off for the large model only: on an H200 it made
+    # Nabu-27B 13-49% faster and Nabu-2B 11-40% slower. By default vLLM matches only whole blocks,
+    # which for these models are longer than most states.
+    caching = ["--enable-prefix-caching", "--prefix-match-unit", "16"] if model == "27b" \
+        else ["--no-enable-prefix-caching"]
     return [vllm, "serve", str(folder), "--served-model-name", CHECKPOINTS[model].name, f"sha256:{digest}",
             "--host", "127.0.0.1", "--max-model-len", str(CONTEXT), "--dtype", "bfloat16",
             "--generation-config", "vllm",  # Not the chat defaults in Nabu-27B's generation_config.json.
             # vLLM can claim all GPU memory for its cache. A burst of requests then crashes it while sampling.
-            "--gpu-memory-utilization", "0.9", "--max-num-seqs", "256",
-            # With states of a few hundred tokens, looking up shared prefixes costs more than it saves.
-            "--no-enable-prefix-caching", *extra]
+            "--gpu-memory-utilization", "0.9", "--max-num-seqs", "256", *caching, *extra]
 
 
 def main() -> None:

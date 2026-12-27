@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import random
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, replace
 
 SEPARATOR = ":::"
@@ -36,16 +36,18 @@ def prompt(state: str) -> str:
     return state + SEPARATOR
 
 
-def prompts(states: Iterable[str]) -> list[str]:
+def iter_prompts(states: Iterable[str]) -> Iterator[str]:
     if isinstance(states, str):
         raise ValueError("Pass a list of states, or use suggest for one.")
-    texts = []
     for i, state in enumerate(states):
         try:
-            texts.append(prompt(state))
+            yield prompt(state)
         except ValueError as error:
             raise ValueError(f"State {i}: {error}") from None
-    return texts
+
+
+def prompts(states: Iterable[str]) -> list[str]:
+    return list(iter_prompts(states))
 
 
 def check_options(samples: int, max_tokens: int, temperature: float) -> None:

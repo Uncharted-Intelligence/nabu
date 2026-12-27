@@ -103,6 +103,31 @@ def test_a_timeout_is_not_repeated():
         assert len(server.requests) == 1
 
 
+def test_stream_reads_only_one_window_ahead():
+    seen = []
+
+    def states():
+        for i in range(7):
+            seen.append(i)
+            yield f"⊢ {i} = {i}"
+
+    with FakeServer(ok) as server, NabuClient(server.url, concurrency=2) as client:
+        results = client.stream(states())
+        assert seen == []
+        first, _ = next(results)
+        assert seen == [0, 1]
+        assert sorted([first, *(i for i, _ in results)]) == list(range(7))
+
+
+def test_stream_keeps_earlier_results_if_a_later_state_is_invalid():
+    with FakeServer(ok) as server, NabuClient(server.url, concurrency=1) as client:
+        results = client.stream(["⊢ P", "bad input"])
+        assert next(results) == (0, [Suggestion("exact h", -1.5)])
+        with pytest.raises(ValueError, match="State 1: .*goal line"):
+            next(results)
+        assert len(server.requests) == 1
+
+
 def test_concurrency_is_bounded():
     running, most, lock = [0], [0], threading.Lock()
 

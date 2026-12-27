@@ -8,7 +8,7 @@ The code is now a Python package, `nabu-lean`, imported as `nabu_lean`.
 
 - `nabu-lean-serve` checks a model and serves it with vLLM. `NabuClient` and `nabu-lean --server` use that server.
 - Every suggestion has a log-probability, and a count of how many samples gave it.
-- `stream` returns each state's suggestions as soon as they are ready.
+- `stream` returns each state's suggestions as soon as they are ready. The HTTP client bounds queued work by concurrency.
 - `nabu-lean --json` prints one format for any number of goals and samples.
 - `nabu-lean` reports a missing PyTorch before it downloads a model, not after.
 - If CUDA runs out of memory, the batch is split and run again instead of losing every result.

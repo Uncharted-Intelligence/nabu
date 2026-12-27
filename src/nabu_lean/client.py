@@ -4,12 +4,13 @@ from __future__ import annotations
 import random
 import time
 from collections.abc import Iterable, Iterator
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from itertools import islice
 from typing import Any
 
 import httpx
 
-from .protocol import CONTEXT, END, SEPARATOR, Suggestion, check_options, collect, prompts, sample_seeds, usable
+from .protocol import CONTEXT, END, SEPARATOR, Suggestion, check_options, collect, iter_prompts, sample_seeds, usable
 
 
 class NabuClient:
@@ -68,21 +69,28 @@ class NabuClient:
         check_options(samples, max_tokens, temperature)
         if max_tokens >= CONTEXT:
             raise ValueError("max_tokens leaves no room for the state in the 8,192-token context.")
-        return self._run(prompts(states), samples, max_tokens, temperature, seed)
+        return self._run(iter_prompts(states), samples, max_tokens, temperature, seed)
 
     def _run(self, texts, samples, max_tokens, temperature, seed) -> Iterator[tuple[int, list[Suggestion]]]:
-        with ThreadPoolExecutor(self.concurrency) as pool:
-            jobs = {pool.submit(self._complete, text, samples, max_tokens, temperature, seed): i
-                    for i, text in enumerate(texts)}
-            try:
-                for job in as_completed(jobs):
+        pending = enumerate(texts)
+        jobs = {}
+        pool = ThreadPoolExecutor(self.concurrency)
+        try:
+            while True:
+                for i, text in islice(pending, self.concurrency - len(jobs)):
+                    jobs[pool.submit(self._complete, text, samples, max_tokens, temperature, seed)] = i
+                if not jobs:
+                    return
+                done, _ = wait(jobs, return_when=FIRST_COMPLETED)
+                for job in done:
+                    index = jobs.pop(job)
                     try:
                         suggestions = job.result()
                     except ValueError as error:
-                        raise ValueError(f"State {jobs[job]}: {error}") from error
-                    yield jobs[job], suggestions
-            finally:
-                pool.shutdown(wait=False, cancel_futures=True)
+                        raise ValueError(f"State {index}: {error}") from error
+                    yield index, suggestions
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     def _complete(self, text: str, samples: int, max_tokens: int, temperature: float, seed: int) -> list[Suggestion]:
         answer = self._request("POST", "/v1/completions", {

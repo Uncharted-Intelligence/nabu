@@ -73,8 +73,9 @@ set `VLLM_API_KEY` on the server and `NABU_API_KEY` in the CLI client's environm
 Use a secure tunnel or TLS for traffic between hosts.
 
 Any other option goes to `vllm serve`, such as `--port` or `--tensor-parallel-size`.
-The defaults use BF16, an 8,192-token context, at most 256 sequences, a 0.9 GPU memory
-utilization target and no prefix caching. The server returns the checked model name and
+The defaults use BF16, an 8,192-token context, at most 256 sequences and a 0.9 GPU memory
+utilization target. Nabu-27B reuses shared prefixes in 16-token units. Nabu-2B skips the
+lookup, which was slower on the tested workloads. The server returns the checked model name and
 file digest in `/v1/models`. The client can request a named model with `NabuClient(url, model="Nabu-27B")`.
 
 From Python, on any machine that can reach it:
@@ -97,6 +98,8 @@ UV_PROJECT_ENVIRONMENT=.venv-client uv run --locked --no-default-groups nabu-lea
 
 The client sends up to `concurrency` states at once (default 64), and tries again when the
 server is briefly unreachable or overloaded. It is safe to share between threads.
+For large workloads, pass an iterator of states to `client.stream`. It reads only one window
+of states ahead and yields each result with its original input index.
 
 ## In your process
 
