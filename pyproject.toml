@@ -50,6 +50,8 @@ packages = ["src/nabu_lean"]
 include = ["/src", "/tests", "/examples", "/nabu.py", "/bench.py", "/CHANGELOG.md"]
 
 [tool.uv]
+# vLLM's setuptools cap is Linux-only. Do not carry it into macOS and Windows installs.
+constraint-dependencies = ["setuptools>=84.1.0; sys_platform == 'darwin' or sys_platform == 'win32'"]
 default-groups = ["local"]
 # vLLM pins its own PyTorch and Transformers, so its environment is separate from the local engine's.
 conflicts = [
