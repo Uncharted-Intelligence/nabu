@@ -4,6 +4,8 @@ Nabu suggests the next Lean 4 tactic from a goal and its hypotheses.
 Uncharted Intelligence releases two sizes: [Nabu-2B](https://huggingface.co/uncharted-intelligence/Nabu-2B)
 and [Nabu-27B](https://huggingface.co/uncharted-intelligence/Nabu-27B).
 
+See the [research report](https://www.unchartedintelligence.ai/blog/nabu) for training and evaluation. This repository contains the inference client and server, not the full benchmark search harness.
+
 For example, given this proof state:
 
 ```text
@@ -23,78 +25,128 @@ apply And.intro <;>
 Lean 4.24 checked the result with no axioms. See [the full theorem](examples/Trace.lean).
 This is one example, not a benchmark. Treat every new suggestion as untrusted until checked.
 
-| Model | Base | How to select |
+| Model | Base | Weights | How to select |
+|---|---|---:|---|
+| [Nabu-2B](https://huggingface.co/uncharted-intelligence/Nabu-2B) | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) | 4.8 GB | `--model 2b` |
+| [Nabu-27B](https://huggingface.co/uncharted-intelligence/Nabu-27B) | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | 54 GB | `--model 27b` |
+
+## Install
+
+There are two ways to run Nabu. Both return the same kind of suggestions, with scores.
+
+| | For | Needs |
 |---|---|---|
-| [Nabu-2B](https://huggingface.co/uncharted-intelligence/Nabu-2B) | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) | `--model 2b` |
-| [Nabu-27B](https://huggingface.co/uncharted-intelligence/Nabu-27B) | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | `--model 27b` |
+| **On a server**, with vLLM | proof search, many goals, several users | Linux with an NVIDIA GPU |
+| **In your process**, with Transformers | trying it out, small jobs, laptops | CUDA, Apple Silicon or a CPU |
 
-## Get a suggestion
-
-With Python 3.11+ and [uv](https://docs.astral.sh/uv/):
+With Python 3.11+ and [uv](https://docs.astral.sh/uv/), from a clone of this repository:
 
 ```sh
 git clone https://github.com/Uncharted-Intelligence/nabu.git
 cd nabu
-uv run --locked nabu.py --model 2b examples/conjunction.goal
+uv run --locked nabu-lean --model 2b examples/conjunction.goal
 ```
 
-The first call downloads the selected checkpoint. Later calls use the cached
-copy and do not contact the Hub, so they also work offline. Every load verifies
-the model files, including the tokenizer and configuration. If that check
-fails, delete the copy it names and download it again. To reuse a local
-copy, pass `--directory /path/to/the/model` as well as the matching
-`--model`. For Apple Silicon, pass `--device mps`. Otherwise the example
-uses CUDA when available and CPU when it isn't. The example loads the whole
-model in BF16 on one device. The 27B weights alone occupy about 54 GB, before
-runtime memory. Start with the 2B on a laptop.
-
-To sample several possible tactics for the same state:
+To use it in your own project, add the package with the part you need. vLLM and the
+in-process engine need different versions of PyTorch, so give each its own environment:
 
 ```sh
-uv run nabu.py --model 2b --samples 4 --temperature 1.3 --seed 42 examples/identity.goal
+uv add "nabu-lean[local] @ git+https://github.com/Uncharted-Intelligence/nabu"   # run in your process
+uv add "nabu-lean[serve] @ git+https://github.com/Uncharted-Intelligence/nabu"   # run a server
+uv add "nabu-lean @ git+https://github.com/Uncharted-Intelligence/nabu"          # only call a server
 ```
 
-A single suggestion is plain text. Multiple suggestions are JSON strings,
-one per line, so multiline tactics stay intact. Duplicate, unfinished and
-empty continuations are dropped. The command exits nonzero if none remain.
+The first run downloads the selected model at a fixed Hub commit. Later runs use the
+cached copy and work offline. Every load, on both paths, checks the weights, tokenizer
+and configuration against digests in [the code](src/nabu_lean/checkpoints.py), and stops if they differ.
 
-## Many goals at once
+## On a server
 
-Loading takes seconds, so load the model once and reuse it. From the command
-line, pass several files:
+On the GPU machine:
 
 ```sh
-uv run nabu.py --model 2b examples/conjunction.goal examples/identity.goal
+UV_PROJECT_ENVIRONMENT=.venv-server uv run --locked --no-default-groups --extra serve nabu-lean-serve --model 27b
 ```
 
-This prints one JSON object per goal, with its file name and its suggestions.
-The command exits nonzero if any goal has none. From Python, `suggest_batch`
-takes a list of states and returns one list of suggestions per state, in order:
+It listens on `127.0.0.1:8000`. Keep this endpoint private. To enable authentication,
+set `VLLM_API_KEY` on the server and `NABU_API_KEY` in the CLI client's environment.
+Use a secure tunnel or TLS for traffic between hosts.
+
+Any other option goes to `vllm serve`, such as `--port` or `--tensor-parallel-size`.
+The defaults use BF16, an 8,192-token context, at most 256 sequences, a 0.9 GPU memory
+utilization target and no prefix caching. The server returns the checked model name and
+file digest in `/v1/models`. The client can request a named model with `NabuClient(url, model="Nabu-27B")`.
+
+From Python, on any machine that can reach it:
 
 ```python
-from nabu import Nabu
+from nabu_lean import NabuClient
 
-model = Nabu("2b")
 goals = ["P : Prop\nh : P\n⊢ P", "n : ℕ\n⊢ n + 0 = n"]
-for tactics in model.suggest_batch(goals, samples=8, temperature=1.3, seed=42):
-    print(tactics)
+with NabuClient("http://127.0.0.1:8000") as nabu:  # api_key="..." if the server has one
+    for suggestions in nabu.suggest_batch(goals, samples=8, temperature=1.3, seed=42):
+        for s in suggestions:
+            print(s.logprob, s.count, s.tactic)
 ```
 
-States of similar length run together, and each sequence stops on its own.
-`batch_size` (default 32) is the most sequences that run at once, even when you
-ask for more samples of one state. Lower it if memory runs out.
+or from the command line:
 
-Each sample has a random stream keyed by the seed, the state and its sample
-number. BF16 rounding can still change the chosen token when scores are close.
-In one check, changing the batch changed 5 of 64 greedy suggestions in BF16
-and none of 40 in float32. Results can also differ between devices.
+```sh
+UV_PROJECT_ENVIRONMENT=.venv-client uv run --locked --no-default-groups nabu-lean --server http://127.0.0.1:8000 examples/conjunction.goal
+```
+
+The client sends up to `concurrency` states at once (default 64), and tries again when the
+server is briefly unreachable or overloaded. It is safe to share between threads.
+
+## In your process
+
+```python
+from nabu_lean import Nabu
+
+nabu = Nabu("2b")
+for s in nabu.suggest("P : Prop\nh : P\n⊢ P", samples=4, temperature=1.3, seed=42):
+    print(s.logprob, s.count, s.tactic)
+```
+
+`Nabu` has the same methods as `NabuClient`. It uses CUDA when available and the CPU
+otherwise. For Apple Silicon, pass `device="mps"`, or `--device mps` on the command line.
+It loads the whole model in BF16 on one device, so start with the 2B on a laptop.
+Loading takes seconds: keep the object and reuse it.
+
+`batch_size` (default 32) is the most sequences that run at once, even when you ask for
+more samples of one state. If CUDA runs out of memory, the batch is split and run again.
+
+## Results
+
+Each `Suggestion` has:
+
+- `tactic`: the text. `str(suggestion)` is the same.
+- `logprob`: the model's total log-probability for that text and its ending, before
+  temperature. Higher is likelier. A best-first search can add these up along a proof.
+- `count`: how many of the samples gave this text.
+
+Suggestions come in the order they were first sampled. Unfinished and empty ones are left
+out, so the list can be shorter than `samples`, or empty. For results as they arrive,
+use `stream`, which yields `(position, suggestions)` for each state.
+
+On the command line, one goal prints plain text, and several goals or samples print JSON.
+`--json` always prints one JSON object per goal, with the scores. The exit code is 1 if a goal
+has no suggestion and 2 for an error.
+
+### Seeds
+
+Each sample has a random stream keyed by the seed, the state and its sample number.
+For reproducible comparisons, keep the software, device and batch fixed.
+BF16 rounding can still change a token when two are nearly tied, so another batch, device or
+library version can change some results. The two paths use different random streams.
+In a 16-goal compatibility check, the locked local environment matched the version 0.1 outputs for both models.
 
 ## Use your own goal
 
 Copy the goal from the Lean infoview, including the local hypotheses and
 the turnstile, into a UTF-8 file. Send just the proof state. Leave out the
 theorem declaration, the `by` and any instructions. For multiple goals,
-join the goal texts in order with one newline. The CLI also accepts stdin.
+join the goal texts in order with one newline. The command also accepts stdin.
 
 To inspect the two examples and their axiom dependencies, use Lean through
 [elan](https://github.com/leanprover/elan):
@@ -103,37 +155,12 @@ To inspect the two examples and their axiom dependencies, use Lean through
 lean +leanprover/lean4:v4.24.0 examples/Trace.lean
 ```
 
-### From Python
-
-```python
-from nabu import Nabu
-
-model = Nabu("2b")
-for tactic in model.suggest("P : Prop\nh : P\n⊢ P", samples=4, temperature=1.3, seed=42):
-    print(tactic)
-```
-
-The minimal example suggests a step, not a full proof. For automated proof
+Nabu suggests a step, not a full proof. For automated proof
 search, use a sandboxed verifier to apply each proposed tactic to its parent
 state. Expand the successful branches and independently replay the finished
 proof against the original statement. [Leaner](https://github.com/Uncharted-Intelligence/leaner/tree/73098b0e1685e8f178775e0c2ae681f750b53b05/python#searching-one-tactic-at-a-time)
 has a Python client for proof search on supported versions of Lean. It is optional
 and uses a newer toolchain than the small example above.
-
-## Exact format
-
-These are text-only completion models. Do not apply a chat template.
-`nabu.py` appends three colons directly to the state and tokenizes the whole
-string once with `add_special_tokens=False`. The target is one Lean tactic
-or a tactic block followed by `<|endoftext|>` (248044). The chat tokenizer's
-`<|im_end|>` is not the training delimiter. The example allows up to 8,192
-tokens for the state and continuation together, with 256 new tokens by default.
-Greedy decoding is the default here. Sampling sets unrestricted top-k and top-p 1.
-
-Downloads use a fixed Hub commit, and the weights and preprocessing files are
-also pinned by their content. See [the integrity check](nabu.py#L39).
-No training data or optimizer state is required. The educational examples
-do not replicate a multi-seed best-first search.
 
 ## Safety
 
@@ -142,38 +169,32 @@ automated checks without network access or credentials, with limited resources.
 Do not accept a tactic solely because the goal disappeared. Exclude placeholders
 and unsafe shortcuts, and check the final proof's axioms against your policy.
 
-## Speed
+## Exact format
 
-Nabu-2B on an Apple M5 Max with `--device mps`, PyTorch 2.16.0 and Transformers
-5.15.1. The workload is the 16 goals in [bench.py](bench.py), greedy, with at
-most 64 new tokens per goal. All three paths returned the same 16 suggestions.
+You need this only to call the models without this package.
 
-| Path | Seconds | Tokens per second |
-|---|---:|---:|
-| Plain Transformers `generate`, one goal at a time | 10.7 | 16 |
-| `suggest`, one goal at a time | 2.9 | 59 |
-| `suggest_batch` | 0.83 | 205 |
+These are text-only completion models. Do not apply a chat template.
+Append three colons directly to the state and tokenize the whole
+string once with `add_special_tokens=False`. The target is one Lean tactic
+or a tactic block followed by `<|endoftext|>` (248044). Stop there or at a generated `:::`.
+The chat tokenizer's `<|im_end|>` is not the training delimiter: drop outputs that contain it.
+The state and continuation together can have up to 8,192 tokens.
 
-To measure your own machine:
+Set the sampling options yourself: temperature, top-p 1 and no top-k limit.
+Nabu-27B's `generation_config.json` still has the chat defaults of its base model, which many
+tools apply silently. With vLLM, `--generation-config vllm` turns them off.
 
-```sh
-uv run bench.py --model 2b --device mps
-```
-
-On an Apple CPU, one kind of BF16 convolution is very slow in PyTorch. `Nabu`
-runs only that operation in float32. Two short goals then took 1.3 seconds
-instead of 38, with the same suggestions. Batching helps much less on a CPU.
-
-We have not timed CUDA or run Nabu-27B with this code yet.
-
-## Tests
+## Development
 
 ```sh
-uv run python -m unittest -v test_nabu
+uv run --locked --group dev pytest
+uv run --locked --group dev ruff check .
+uv run --locked --group dev pyright
 ```
 
-These tests require no model download. They run the real decoding loop on a
-tiny random model and compare it with Transformers.
+The tests download nothing. They run the real decoding loop on a tiny random model,
+compare it with Transformers, and run the client against a stand-in server.
+[bench.py](bench.py) times either path. [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
 ## License
 
