@@ -139,7 +139,8 @@ Each sample has a random stream keyed by the seed, the state and its sample numb
 For reproducible comparisons, keep the software, device and batch fixed.
 BF16 rounding can still change a token when two are nearly tied, so another batch, device or
 library version can change some results. The two paths use different random streams.
-In a 16-goal compatibility check, the locked local environment matched the version 0.1 outputs for both models.
+The local lock now uses Transformers 5.27.1. The version 0.1 and 0.2 clients use the same
+weights, but a given seed can produce different tactics after the library upgrade.
 
 ## Use your own goal
 

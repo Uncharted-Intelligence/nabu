@@ -16,6 +16,7 @@ The code is now a Python package, `nabu-lean`, imported as `nabu_lean`.
 
 ### Changed
 
+- The local lock now uses Transformers 5.27.1. Outputs can differ from version 0.1 even with the same seed.
 - `suggest` and `suggest_batch` in `nabu_lean` return `Suggestion` objects. `str(suggestion)` is the tactic.
 - Text without a goal line (`⊢ …` or `| …`) is refused, and errors name the state they are about.
 - The command prints each goal as soon as it and the goals before it are done, and keeps finished goals if a later one fails.
@@ -23,7 +24,7 @@ The code is now a Python package, `nabu-lean`, imported as `nabu_lean`.
 ### Unchanged
 
 - `from nabu import Nabu` and `uv run nabu.py …` still work from a clone, and return plain strings as in 0.1.
-- The models, their pinned digests, and the seeded results of the locked environment.
+- The models, their pinned revisions and the digests checked before loading.
 
 ## 0.1.0
 

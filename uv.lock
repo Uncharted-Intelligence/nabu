@@ -813,7 +813,7 @@ dependencies = [
     { name = "psutil", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "pydantic", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "torch", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "transformers", version = "5.27.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "transformers", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/51/d3/cdbb272f3354aadcb1a9a36128e3097dcd6ef2501a9878a7140b76732755/compressed_tensors-0.20.1.tar.gz", hash = "sha256:d06d475945d27cb1959a53dd9e3005e0d29237897c56ce3335bb220f9f2fa8ae", size = 380198, upload-time = "2026-10-28T16:29:28.831Z" }
 wheels = [
@@ -1850,8 +1850,8 @@ name = "httpcore2"
 version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "truststore", marker = "extra == 'extra-9-nabu-lean-serve'" },
+    { name = "h11", marker = "python_full_version < '3.12' or sys_platform != 'emscripten' or extra == 'extra-9-nabu-lean-serve'" },
+    { name = "truststore", marker = "python_full_version < '3.12' or sys_platform != 'emscripten' or extra == 'extra-9-nabu-lean-serve'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz", hash = "sha256:a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d", size = 72949, upload-time = "2026-12-23T19:01:52.039Z" }
 wheels = [
@@ -1977,12 +1977,12 @@ name = "httpx2"
 version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio", marker = "(sys_platform != 'emscripten' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "httpcore2", marker = "(sys_platform != 'emscripten' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "httpx2-jsfetch", marker = "(python_full_version >= '3.12' and sys_platform == 'emscripten' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.12' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.12' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform != 'emscripten' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform != 'emscripten' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "idna", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "truststore", marker = "(sys_platform != 'emscripten' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "typing-extensions", marker = "(python_full_version < '3.13' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "anyio", marker = "sys_platform != 'emscripten' or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "httpcore2", marker = "sys_platform != 'emscripten' or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "httpx2-jsfetch", marker = "(python_full_version >= '3.12' and sys_platform == 'emscripten') or (python_full_version < '3.12' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.12' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform != 'emscripten' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform != 'emscripten' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "idna" },
+    { name = "truststore", marker = "sys_platform != 'emscripten' or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz", hash = "sha256:2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db", size = 107336, upload-time = "2026-12-23T19:01:53.317Z" }
 wheels = [
@@ -2000,79 +2000,18 @@ wheels = [
 
 [[package]]
 name = "huggingface-hub"
-version = "1.33.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and sys_platform != 'emscripten'",
-    "python_full_version < '3.12'",
-]
-dependencies = [
-    { name = "click", marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "filelock", marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "fsspec", marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "hf-xet", marker = "(platform_machine == 'AMD64' and extra == 'extra-9-nabu-lean-local') or (platform_machine == 'AMD64' and extra != 'extra-9-nabu-lean-serve') or (platform_machine == 'aarch64' and extra == 'extra-9-nabu-lean-local') or (platform_machine == 'aarch64' and extra != 'extra-9-nabu-lean-serve') or (platform_machine == 'amd64' and extra == 'extra-9-nabu-lean-local') or (platform_machine == 'amd64' and extra != 'extra-9-nabu-lean-serve') or (platform_machine == 'arm64' and extra == 'extra-9-nabu-lean-local') or (platform_machine == 'arm64' and extra != 'extra-9-nabu-lean-serve') or (platform_machine == 'x86_64' and extra == 'extra-9-nabu-lean-local') or (platform_machine == 'x86_64' and extra != 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "httpx", marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "packaging", marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "pyyaml", marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "tqdm", marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "typing-extensions", marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/25/2a/484d112c0d8fc5f665d7b65137ac9cdb2953c982391598c3597968a12ee7/huggingface_hub-1.33.0.tar.gz", hash = "sha256:367be21a201db9523eddf8aeac7048f2602c1b308691c97640d5e72ed188007e", size = 1043548, upload-time = "2026-09-24T09:49:29.971Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/16/963096d224b80909432dc16561a615fd33d2d13beef3ce4c63fa25e40867/huggingface_hub-1.33.0-py3-none-any.whl", hash = "sha256:04e434b06e100eddbce9a6e817d72693a7884b10a79bd67ab48080d5c07eb899", size = 846435, upload-time = "2026-09-24T09:49:28.059Z" },
-]
-
-[[package]]
-name = "huggingface-hub"
 version = "2.8.0"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation != 'PyPy' and sys_platform == 'darwin'",
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation == 'PyPy' and sys_platform == 'darwin'",
-    "python_full_version == '3.14.*' and platform_machine == 's390x' and sys_platform == 'darwin'",
-    "python_full_version == '3.13.*' and platform_machine == 's390x' and sys_platform == 'darwin'",
-    "python_full_version == '3.12.*' and platform_machine == 's390x' and sys_platform == 'darwin'",
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and platform_machine == 's390x' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and platform_machine == 's390x' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and platform_machine == 's390x' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation != 'PyPy' and sys_platform == 'darwin'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation == 'PyPy' and sys_platform == 'darwin'",
-    "python_full_version == '3.14.*' and platform_machine != 's390x' and sys_platform == 'darwin'",
-    "python_full_version == '3.13.*' and platform_machine != 's390x' and sys_platform == 'darwin'",
-    "python_full_version == '3.12.*' and platform_machine != 's390x' and sys_platform == 'darwin'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and platform_machine != 's390x' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and platform_machine != 's390x' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and platform_machine != 's390x' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and platform_machine == 's390x' and sys_platform == 'darwin'",
-    "python_full_version < '3.12' and platform_machine == 's390x' and sys_platform != 'darwin'",
-    "python_full_version < '3.12' and platform_machine != 's390x' and sys_platform == 'darwin'",
-    "python_full_version < '3.12' and platform_machine != 's390x' and sys_platform != 'darwin'",
-]
 dependencies = [
-    { name = "click", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "filelock", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "fsspec", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "hf-xet", marker = "(platform_machine == 'AMD64' and extra == 'extra-9-nabu-lean-serve') or (platform_machine == 'ARM64' and extra == 'extra-9-nabu-lean-serve') or (platform_machine == 'aarch64' and extra == 'extra-9-nabu-lean-serve') or (platform_machine == 'amd64' and extra == 'extra-9-nabu-lean-serve') or (platform_machine == 'arm64' and extra == 'extra-9-nabu-lean-serve') or (platform_machine == 'x86_64' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "httpx2", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "packaging", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "pyyaml", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "tqdm", marker = "extra == 'extra-9-nabu-lean-serve'" },
-    { name = "typing-extensions", marker = "extra == 'extra-9-nabu-lean-serve'" },
+    { name = "click" },
+    { name = "filelock" },
+    { name = "fsspec" },
+    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64' or (extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "httpx2" },
+    { name = "packaging" },
+    { name = "pyyaml" },
+    { name = "tqdm" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6a/8f/690d128b12a6b6fca6d296e503808bbcf39112ca89f374d524dfa186992e/huggingface_hub-2.8.0.tar.gz", hash = "sha256:4c14389247457225fa4f2eddbf59d39ec7fa5dcaec3d5d3aa641df19f443fa3e", size = 1098670, upload-time = "2026-12-17T11:32:06.878Z" }
 wheels = [
@@ -2419,10 +2358,10 @@ name = "kernels"
 version = "0.19.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "huggingface-hub", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "packaging", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "pyyaml", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "tomlkit", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "huggingface-hub", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "packaging", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "pyyaml", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "tomlkit", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/4c/c4/c9b67aa50f759ff892011f03b5fbf8f277b253fc206b79e212961783a57b/kernels-0.19.3.tar.gz", hash = "sha256:44afa1845a95e9ecd4d85dc755a8b22a5d50fe14f329467686e76d6f64a6c3b5", size = 469113, upload-time = "2026-12-16T09:28:42.672Z" }
 wheels = [
@@ -3141,14 +3080,13 @@ name = "nabu-lean"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
-    { name = "huggingface-hub", version = "1.33.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-9-nabu-lean-local' or extra != 'extra-9-nabu-lean-serve' or (extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "huggingface-hub", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-9-nabu-lean-serve'" },
+    { name = "huggingface-hub" },
 ]
 
 [package.optional-dependencies]
 local = [
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "transformers", version = "5.15.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "transformers" },
 ]
 serve = [
     { name = "vllm", marker = "sys_platform == 'linux'" },
@@ -3163,7 +3101,7 @@ dev = [
 ]
 local = [
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "transformers", version = "5.15.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "transformers" },
 ]
 
 [package.metadata]
@@ -3171,7 +3109,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27" },
     { name = "huggingface-hub", specifier = ">=1" },
     { name = "torch", marker = "extra == 'local'", specifier = ">=2.9" },
-    { name = "transformers", marker = "extra == 'local'", specifier = ">=5.15.1,<6" },
+    { name = "transformers", marker = "extra == 'local'", specifier = ">=5.27.1,<6" },
     { name = "vllm", marker = "sys_platform == 'linux' and extra == 'serve'", specifier = "==0.36.0" },
 ]
 provides-extras = ["local", "serve"]
@@ -3185,7 +3123,7 @@ dev = [
 ]
 local = [
     { name = "torch", specifier = "==2.16.0" },
-    { name = "transformers", specifier = "==5.15.1" },
+    { name = "transformers", specifier = "==5.27.1" },
 ]
 
 [[package]]
@@ -6611,55 +6549,10 @@ wheels = [
 
 [[package]]
 name = "tokenizers"
-version = "0.22.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and sys_platform != 'emscripten'",
-    "python_full_version < '3.12'",
-]
-dependencies = [
-    { name = "huggingface-hub", version = "1.33.0", source = { registry = "https://pypi.org/simple" } },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/73/6f/f80cfef4a312e1fb34baf7d85c72d4411afde10978d4657f8cdd811d3ccc/tokenizers-0.22.2.tar.gz", hash = "sha256:473b83b915e547aa366d1eee11806deaf419e17be16310ac0a14077f1e28f917", size = 372115, upload-time = "2026-01-05T10:45:15.988Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/97/5dbfabf04c7e348e655e907ed27913e03db0923abb5dfdd120d7b25630e1/tokenizers-0.22.2-cp39-abi3-macosx_10_12_x86_64.whl", hash = "sha256:544dd704ae7238755d790de45ba8da072e9af3eea688f698b137915ae959281c", size = 3100275, upload-time = "2026-01-05T10:41:02.158Z" },
-    { url = "https://files.pythonhosted.org/packages/2e/47/174dca0502ef88b28f1c9e06b73ce33500eedfac7a7692108aec220464e7/tokenizers-0.22.2-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:1e418a55456beedca4621dbab65a318981467a2b188e982a23e117f115ce5001", size = 2981472, upload-time = "2026-01-05T10:41:00.276Z" },
-    { url = "https://files.pythonhosted.org/packages/d6/84/7990e799f1309a8b87af6b948f31edaa12a3ed22d11b352eaf4f4b2e5753/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:2249487018adec45d6e3554c71d46eb39fa8ea67156c640f7513eb26f318cec7", size = 3290736, upload-time = "2026-01-05T10:40:32.165Z" },
-    { url = "https://files.pythonhosted.org/packages/78/59/09d0d9ba94dcd5f4f1368d4858d24546b4bdc0231c2354aa31d6199f0399/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:25b85325d0815e86e0bac263506dd114578953b7b53d7de09a6485e4a160a7dd", size = 3168835, upload-time = "2026-01-05T10:40:38.847Z" },
-    { url = "https://files.pythonhosted.org/packages/47/50/b3ebb4243e7160bda8d34b731e54dd8ab8b133e50775872e7a434e524c28/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:bfb88f22a209ff7b40a576d5324bf8286b519d7358663db21d6246fb17eea2d5", size = 3521673, upload-time = "2026-01-05T10:40:56.614Z" },
-    { url = "https://files.pythonhosted.org/packages/e0/fa/89f4cb9e08df770b57adb96f8cbb7e22695a4cb6c2bd5f0c4f0ebcf33b66/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:1c774b1276f71e1ef716e5486f21e76333464f47bece56bbd554485982a9e03e", size = 3724818, upload-time = "2026-01-05T10:40:44.507Z" },
-    { url = "https://files.pythonhosted.org/packages/64/04/ca2363f0bfbe3b3d36e95bf67e56a4c88c8e3362b658e616d1ac185d47f2/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:df6c4265b289083bf710dff49bc51ef252f9d5be33a45ee2bed151114a56207b", size = 3379195, upload-time = "2026-01-05T10:40:51.139Z" },
-    { url = "https://files.pythonhosted.org/packages/2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67", size = 3274982, upload-time = "2026-01-05T10:40:58.331Z" },
-    { url = "https://files.pythonhosted.org/packages/1d/28/5f9f5a4cc211b69e89420980e483831bcc29dade307955cc9dc858a40f01/tokenizers-0.22.2-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:29c30b83d8dcd061078b05ae0cb94d3c710555fbb44861139f9f83dcca3dc3e4", size = 9478245, upload-time = "2026-01-05T10:41:04.053Z" },
-    { url = "https://files.pythonhosted.org/packages/6c/fb/66e2da4704d6aadebf8cb39f1d6d1957df667ab24cff2326b77cda0dcb85/tokenizers-0.22.2-cp39-abi3-musllinux_1_2_armv7l.whl", hash = "sha256:37ae80a28c1d3265bb1f22464c856bd23c02a05bb211e56d0c5301a435be6c1a", size = 9560069, upload-time = "2026-01-05T10:45:10.673Z" },
-    { url = "https://files.pythonhosted.org/packages/16/04/fed398b05caa87ce9b1a1bb5166645e38196081b225059a6edaff6440fac/tokenizers-0.22.2-cp39-abi3-musllinux_1_2_i686.whl", hash = "sha256:791135ee325f2336f498590eb2f11dc5c295232f288e75c99a36c5dbce63088a", size = 9899263, upload-time = "2026-01-05T10:45:12.559Z" },
-    { url = "https://files.pythonhosted.org/packages/05/a1/d62dfe7376beaaf1394917e0f8e93ee5f67fea8fcf4107501db35996586b/tokenizers-0.22.2-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:38337540fbbddff8e999d59970f3c6f35a82de10053206a7562f1ea02d046fa5", size = 10033429, upload-time = "2026-01-05T10:45:14.333Z" },
-    { url = "https://files.pythonhosted.org/packages/fd/18/a545c4ea42af3df6effd7d13d250ba77a0a86fb20393143bbb9a92e434d4/tokenizers-0.22.2-cp39-abi3-win32.whl", hash = "sha256:a6bf3f88c554a2b653af81f3204491c818ae2ac6fbc09e76ef4773351292bc92", size = 2502363, upload-time = "2026-01-05T10:45:20.593Z" },
-    { url = "https://files.pythonhosted.org/packages/65/71/0670843133a43d43070abeb1949abfdef12a86d490bea9cd9e18e37c5ff7/tokenizers-0.22.2-cp39-abi3-win_amd64.whl", hash = "sha256:c9ea31edff2968b44a88f97d784c2f16dc0729b8b143ed004699ebca91f05c48", size = 2747786, upload-time = "2026-01-05T10:45:18.411Z" },
-    { url = "https://files.pythonhosted.org/packages/72/f4/0de46cfa12cdcbcd464cc59fde36912af405696f687e53a091fb432f694c/tokenizers-0.22.2-cp39-abi3-win_arm64.whl", hash = "sha256:9ce725d22864a1e965217204946f830c37876eee3b2ba6fc6255e8e903d5fcbc", size = 2612133, upload-time = "2026-01-05T10:45:17.232Z" },
-]
-
-[[package]]
-name = "tokenizers"
 version = "0.23.3"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and platform_machine == 's390x' and sys_platform != 'darwin'",
-    "python_full_version < '3.12' and platform_machine != 's390x' and sys_platform != 'darwin'",
-]
 dependencies = [
-    { name = "huggingface-hub", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "huggingface-hub", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz", hash = "sha256:cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438", size = 385286, upload-time = "2026-10-09T10:16:55.759Z" }
 wheels = [
@@ -6926,59 +6819,20 @@ wheels = [
 
 [[package]]
 name = "transformers"
-version = "5.15.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and sys_platform != 'emscripten'",
-    "python_full_version < '3.12'",
-]
-dependencies = [
-    { name = "huggingface-hub", version = "1.33.0", source = { registry = "https://pypi.org/simple" } },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
-    { name = "packaging" },
-    { name = "pyyaml" },
-    { name = "regex" },
-    { name = "safetensors" },
-    { name = "tokenizers", version = "0.22.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "tqdm" },
-    { name = "typer" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/2a/92/c50c61da7046bbb59a4d011291aeadcfb4d7980ab36fdb31e93823a3fb93/transformers-5.15.1.tar.gz", hash = "sha256:27c996bd9075ddc82d40f8590dfdc81ea45f611bfca477e0db5d7fd257a482f7", size = 9378434, upload-time = "2026-08-19T11:28:20.33Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/41/c4/a12e1d9b387fb0c40a57116db82b457e8c771cb419163cda29204d74a595/transformers-5.15.1-py3-none-any.whl", hash = "sha256:b7cdf238ff583e3a58dbc7fa34da1aaf091ce063141f65a30538160bd5afe93f", size = 11749582, upload-time = "2026-08-19T11:28:16.726Z" },
-]
-
-[[package]]
-name = "transformers"
 version = "5.27.1"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine == 's390x' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version >= '3.15' and platform_machine != 's390x' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and platform_machine == 's390x' and sys_platform != 'darwin'",
-    "python_full_version < '3.12' and platform_machine != 's390x' and sys_platform != 'darwin'",
-]
 dependencies = [
-    { name = "huggingface-hub", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "kernels", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "huggingface-hub", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "kernels", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
     { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.13' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.12' and sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve') or (python_full_version >= '3.13' and sys_platform != 'win32' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (python_full_version >= '3.13' and sys_platform != 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.13' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.13' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.13' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
-    { name = "packaging", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "pyyaml", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "regex", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "safetensors", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "tokenizers", version = "0.23.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "tqdm", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "typer", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.13' and sys_platform != 'darwin' and sys_platform != 'win32') or (python_full_version < '3.13' and extra == 'extra-9-nabu-lean-local') or (python_full_version < '3.13' and extra != 'extra-9-nabu-lean-serve') or (python_full_version < '3.13' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "packaging", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "pyyaml", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "regex", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "safetensors", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "tokenizers", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "tqdm", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
+    { name = "typer", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'darwin' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local') or (sys_platform == 'win32' and extra != 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ff/fd/cdf354c9faffe2f2f1b5b3bc083dd489131472918d5c3a9cca695429ef45/transformers-5.27.1.tar.gz", hash = "sha256:856be8089a0902c0f5e4fdeadd1b45ce214d91b1a4ade4fb7ad99d262e4e0c4f", size = 11146646, upload-time = "2026-12-11T15:38:14.535Z" }
 wheels = [
@@ -7196,7 +7050,7 @@ dependencies = [
     { name = "fastsafetensors", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "filelock", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "flashinfer-python", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "huggingface-hub", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "huggingface-hub", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "humming-kernels", extra = ["cu13"], marker = "(python_full_version < '3.12' and sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve') or (sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
     { name = "ijson", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "instanttensor", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
@@ -7248,14 +7102,14 @@ dependencies = [
     { name = "starlette", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "tiktoken", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "tilelang", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "tokenizers", version = "0.23.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "tokenizers", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "tokenspeed-mla", marker = "sys_platform == 'linux'" },
     { name = "torch", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "torchaudio", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "torchcodec", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "torchvision", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "tqdm", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "transformers", version = "5.27.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "transformers", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "typing-extensions", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "urllib3", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "watchfiles", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
@@ -7490,7 +7344,7 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.13' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.13' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.13' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'darwin' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform == 'win32' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
     { name = "pydantic", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "torch", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "transformers", version = "5.27.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
+    { name = "transformers", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "triton", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.15' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-nabu-lean-serve') or (python_full_version >= '3.15' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (python_full_version >= '3.15' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (platform_machine != 'x86_64' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (platform_machine != 'x86_64' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform != 'linux' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform != 'linux' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
     { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.15' and platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.15' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (python_full_version < '3.15' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (platform_machine != 'x86_64' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (platform_machine != 'x86_64' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local') or (sys_platform != 'linux' and extra == 'extra-9-nabu-lean-local' and extra == 'extra-9-nabu-lean-serve') or (sys_platform != 'linux' and extra == 'extra-9-nabu-lean-serve' and extra == 'group-9-nabu-lean-local')" },
     { name = "typing-extensions", marker = "(python_full_version < '3.12' and sys_platform == 'win32') or (sys_platform != 'darwin' and sys_platform != 'win32')" },
