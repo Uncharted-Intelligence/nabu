@@ -1,0 +1,23 @@
+[project]
+name = "nabu-lean"
+description = "Predict the next Lean 4 tactic with Nabu-2B or Nabu-27B"
+version = "0.1.0"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Uncharted Intelligence"}]
+requires-python = ">=3.11"
+dependencies = ["transformers==5.15.1", "torch>=2.9", "huggingface-hub>=1"]
+
+[project.urls]
+Repository = "https://github.com/Uncharted-Intelligence/nabu"
+
+[project.scripts]
+nabu = "nabu:main"
+
+[tool.setuptools]
+py-modules = ["nabu"]
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
